@@ -626,7 +626,7 @@ fn spawn_updater() {
 }
 
 fn main() {
-    let llm_url = std::env::var("ARUARU_LLM_URL").unwrap_or_else(|_| DEFAULT_URL.to_string());
+    let llm_url = std::env::var("GTR_URL").or_else(|_| std::env::var("ARUARU_LLM_URL")).unwrap_or_else(|_| DEFAULT_URL.to_string());
     let client = Client::new(&llm_url);
     {
         // DATABASE(消費税・核武装などの固定回答)を手元の知識ベースへ。起動時と6時間ごと。
@@ -932,7 +932,7 @@ fn spawn_template_mining() {
         std::thread::sleep(std::time::Duration::from_secs(600));
         loop {
             if aruaru_ime_core::settings::Settings::load().template_mining {
-                let url = std::env::var("ARUARU_LLM_URL").unwrap_or_else(|_| aruaru_ime_core::client::DEFAULT_URL.to_string());
+                let url = std::env::var("GTR_URL").or_else(|_| std::env::var("ARUARU_LLM_URL")).unwrap_or_else(|_| aruaru_ime_core::client::DEFAULT_URL.to_string());
                 let client = Client::new(&url);
                 let n = aruaru_ime_core::templates_mine::run(&client, &aruaru_ime_core::components::data_dir());
                 if n > 0 {

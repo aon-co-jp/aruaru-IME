@@ -81,7 +81,7 @@ foreach($x in (Get-WinUserLanguageList)){ Heal $x.LanguageTag }
                     std::process::exit(2);
                 };
                 let _ = wish::add(&root, term, cat);
-                let url = std::env::var("ARUARU_LLM_URL").unwrap_or_else(|_| DEFAULT_URL.to_string());
+                let url = std::env::var("GTR_URL").or_else(|_| std::env::var("ARUARU_LLM_URL")).unwrap_or_else(|_| DEFAULT_URL.to_string());
                 let client = Client::new(&url);
                 let index = aruaru_ime_core::kanji::Dict::load(&root.join("dict.bin")).ok().or_else(|| aruaru_ime_core::kanji::Dict::load(std::path::Path::new("data/dict.bin")).ok()).map(|d| d.surface_index());
                 match wish::research(&client, &root, term, cat, index.as_ref()) {
